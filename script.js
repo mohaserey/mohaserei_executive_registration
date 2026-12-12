@@ -99,7 +99,7 @@ const TRANSLATIONS = {
     programTitle: 'Life Bridge Academy Business Program',
     subtitleTags: 'Detailed Executive Profile • Goal Plan • Shared-Value Leadership Commitment Pledge',
     founderInfo: 'Founder & Chairman of the Board: <strong>H.E. Mendok Mony</strong>',
-    ceoInfo: 'Chief Executive Officer (CEO): <strong>Mr. Paong Sophorn</strong>',
+    ceoInfo: 'Head of Human Resources Department: <strong>Mr. Paong Sophorn</strong>',
     secretariatLabel: 'Secretariat Contact:',
     regCodeLabel: 'Registration Code:',
 
@@ -165,7 +165,7 @@ const TRANSLATIONS = {
       'I sincerely pledge, as a leader of the Executive Committee, to abide by the statutes, governance principles, professional ethics, and Vision 2045 of Mohaserei MSN Business Center, Mohaserei MSN Ecosystems, and the Life Bridge Academy Business program, in order to contribute to building 2 million young family-head entrepreneurs and creating shared value with transparency and sustainability.',
     pledgeAgree: 'I have read, understood, and sincerely pledge to uphold the commitment above.',
     sig1Status: 'Seen and Agreed',
-    sig1Role: 'Chief Executive Officer',
+    sig1Role: 'Head of Human Resources Department',
     sig1Name: 'Mr. Paong Sophorn',
     sig2Status: 'Seen and Approved',
     sig2Role: 'Founder & Chairman of the Board',
@@ -183,6 +183,7 @@ const TRANSLATIONS = {
 
 let currentLang = 'km';
 const STORAGE_KEY = 'msn_exec_committee_draft_2026';
+const PHOTO_STORAGE_KEY = 'msn_exec_committee_photo_2026';
 
 // Initialize registration code and saved draft on load
 document.addEventListener('DOMContentLoaded', () => {
@@ -198,8 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const sigInput = document.getElementById('applicantSignatureName');
 
   const syncSignature = () => {
-    if (!sigInput.dataset.manual) {
-      sigInput.value = nameKhInput.value.trim() || nameEnInput.value.trim();
+    if (sigInput && !sigInput.dataset.manual) {
+      sigInput.value = (nameKhInput?.value || nameEnInput?.value || '').trim();
     }
   };
 
@@ -210,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   loadDraft();
+  loadSavedPhoto();
   applyLanguage(currentLang);
 });
 
@@ -249,20 +251,47 @@ function applyLanguage(lang) {
   }
 }
 
-// 4x6 Photo Preview
+// 4x6 Photo Preview & Draft Persistence
+function setPhotoPreview(dataUrl) {
+  const img = document.getElementById('photoPreview');
+  const placeholder = document.getElementById('photoPlaceholder');
+  if (!img || !placeholder) return;
+
+  if (dataUrl) {
+    img.src = dataUrl;
+    img.classList.remove('hidden');
+    placeholder.classList.add('hidden');
+  } else {
+    img.src = '';
+    img.classList.add('hidden');
+    placeholder.classList.remove('hidden');
+  }
+}
+
 function previewPhoto(event) {
   const file = event.target.files?.[0];
   if (!file) return;
 
   const reader = new FileReader();
   reader.onload = (e) => {
-    const img = document.getElementById('photoPreview');
-    const placeholder = document.getElementById('photoPlaceholder');
-    img.src = e.target.result;
-    img.classList.remove('hidden');
-    placeholder.classList.add('hidden');
+    const result = e.target?.result;
+    if (typeof result === 'string') {
+      setPhotoPreview(result);
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, result);
+      } catch (err) {
+        console.warn('Could not cache photo in localStorage:', err);
+      }
+    }
   };
   reader.readAsDataURL(file);
+}
+
+function loadSavedPhoto() {
+  const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+  if (savedPhoto) {
+    setPhotoPreview(savedPhoto);
+  }
 }
 
 // Serialize Form Data
@@ -272,11 +301,13 @@ function collectFormData() {
   const data = {
     roles: [],
     resources: [],
+    pledgeConfirmed: Boolean(document.getElementById('pledgeConfirm')?.checked),
     language: currentLang,
     submittedAt: new Date().toISOString()
   };
 
   for (const [key, value] of formData.entries()) {
+    if (value instanceof File) continue;
     if (key === 'roles') {
       data.roles.push(value);
     } else if (key === 'resources') {
@@ -307,6 +338,12 @@ function loadDraft() {
   try {
     const data = JSON.parse(raw);
     const form = document.getElementById('executiveRegForm');
+    if (!form) return;
+
+    if (typeof data.language === 'string' && TRANSLATIONS[data.language]) {
+      currentLang = data.language;
+      document.documentElement.lang = currentLang;
+    }
 
     Object.entries(data).forEach(([key, val]) => {
       if (key === 'roles' && Array.isArray(val)) {
@@ -322,6 +359,9 @@ function loadDraft() {
       } else if (key === 'gender') {
         const radio = form.querySelector(`input[name="gender"][value="${val}"]`);
         if (radio) radio.checked = true;
+      } else if (key === 'pledgeConfirmed') {
+        const pledgeCb = document.getElementById('pledgeConfirm');
+        if (pledgeCb) pledgeCb.checked = Boolean(val);
       } else {
         const field = form.querySelector(`[name="${key}"]`);
         if (field && field.type !== 'file') {
@@ -367,17 +407,18 @@ function handleFormSubmit(event) {
 // Reset Form & Photo
 function resetForm() {
   localStorage.removeItem(STORAGE_KEY);
-  const img = document.getElementById('photoPreview');
-  const placeholder = document.getElementById('photoPlaceholder');
-  img.src = '';
-  img.classList.add('hidden');
-  placeholder.classList.remove('hidden');
-  delete document.getElementById('applicantSignatureName').dataset.manual;
+  localStorage.removeItem(PHOTO_STORAGE_KEY);
+  setPhotoPreview('');
+  const sigInput = document.getElementById('applicantSignatureName');
+  if (sigInput) {
+    delete sigInput.dataset.manual;
+  }
 }
 
 // Toast Helper
 function showToast(message) {
   const toast = document.getElementById('toast');
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(window._toastTimer);
