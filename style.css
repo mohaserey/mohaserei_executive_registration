@@ -11,7 +11,9 @@
   --text-muted: #475569;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -296,7 +298,7 @@ body {
   text-align: center;
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .photo-box:hover {
@@ -391,6 +393,10 @@ textarea:focus {
   gap: 10px;
 }
 
+.inline-sep {
+  color: var(--border-dark);
+}
+
 .date-input {
   width: auto;
   min-width: 150px;
@@ -426,6 +432,10 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 8px;
+}
+
+.mt-2 {
   margin-top: 8px;
 }
 
@@ -589,6 +599,17 @@ textarea:focus {
     margin: 10px;
     padding: 16px;
   }
+  .header-top-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .secretariat-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reg-code-box {
+    justify-content: space-between;
+  }
   .sec1-layout {
     flex-direction: column-reverse;
   }
@@ -604,11 +625,19 @@ textarea:focus {
     border-right: none;
     border-bottom: 1px solid var(--border-color);
   }
+  .sig-card:last-child {
+    border-bottom: none;
+  }
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
   body {
     background: #ffffff;
+    font-size: 12.5px;
   }
   .no-print {
     display: none !important;
@@ -620,6 +649,13 @@ textarea:focus {
     border-top: none;
     max-width: 100%;
   }
+  .form-section,
+  .signature-grid,
+  .pledge-box,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   input,
   select,
   textarea {
@@ -628,5 +664,10 @@ textarea:focus {
     border-radius: 0;
     padding: 2px 4px;
     background: transparent;
+    resize: none;
+  }
+  .photo-box {
+    border-style: solid;
+    border-color: var(--border-dark);
   }
 }
