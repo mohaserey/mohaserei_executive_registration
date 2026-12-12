@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>មហាសិរី MSN — Executive Committee Registration Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Action Toolbar (Hidden on Print) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">
+      <span class="badge-msn">MSN-EC-2026</span>
+      <span data-i18n="toolbarTitle">ទម្រង់ចុះឈ្មោះសមាជិកគណៈកម្មាធិការប្រតិបត្តិ</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" id="langSwitchBtn" class="btn btn-lang" onclick="toggleLanguage()">
+        🌐 English / ខ្មែរ
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="saveDraft()" data-i18n="btnSaveDraft">
+        💾 រក្សាទុកបណ្តោះអាសន្ន
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="exportFormJson()" data-i18n="btnExportJson">
+        📥 ទាញយក JSON
+      </button>
+      <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="btnPrint">
+        🖨️ បោះពុម្ព / PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Main A4 Document Container -->
+  <main class="document-wrapper">
+    <form id="executiveRegForm" onsubmit="handleFormSubmit(event)">
+      <!-- Official Document Header -->
+      <header class="doc-header">
+        <div class="header-top-row">
+          <div class="logo-box">
+            <img src="./assets/mohaserei-logo.png" alt="Mohaserei MSN Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="logo-fallback">MSN</div>
+          </div>
+          <div class="header-titles">
+            <h1 class="org-title" data-i18n="orgTitle">មហាសិរី MSN BUSINESS CENTER &amp; មហាសិរី MSN ECOSYSTEMS</h1>
+            <h2 class="form-title" data-i18n="formTitle">ទម្រង់ចុះឈ្មោះសមាជិកគណៈកម្មាធិការប្រតិបត្តិ</h2>
+            <p class="program-title" data-i18n="programTitle">កម្មវិធី មេរៀនស្ពានជីវិត (Life Bridge Academy Business)</p>
+            <p class="subtitle-tags" data-i18n="subtitleTags">ប្រវត្តិរូបសង្ខេបលម្អិត • ផែនការគោលដៅ • សេចក្តីប្តេជ្ញាចិត្តជាថ្នាក់ដឹកនាំបង្កើតតម្លៃរួម</p>
+          </div>
+        </div>
+
+        <div class="leadership-bar">
+          <span data-i18n="founderInfo">អគ្គស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល៖ <strong>ឯ.ឧ មេណ្ឌក៏ មុនី</strong></span>
+          <span class="divider">|</span>
+          <span data-i18n="ceoInfo">នាយកប្រតិបត្តិ៖ <strong>លោក ប៉ោង សោភ័ណ</strong></span>
+        </div>
+
+        <div class="secretariat-bar">
+          <div>
+            <span data-i18n="secretariatLabel">ទំនាក់ទំនងលេខាធិការដ្ឋាន៖</span>
+            <strong>088 368 3999 / 096 352 6656</strong>
+          </div>
+          <div class="reg-code-box">
+            <label for="regCode" data-i18n="regCodeLabel">លេខកូដចុះបញ្ជី៖</label>
+            <input type="text" id="regCode" name="regCode" value="MSN-EC-2026-" />
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: Detailed Executive Profile -->
+      <section class="form-section">
+        <div class="section-banner" data-i18n="sec1Title">
+          ផ្នែកទី ១៖ ប្រវត្តិរូបសង្ខេបលម្អិត (Detailed Executive Profile)
+        </div>
+
+        <div class="sec1-layout">
+          <div class="sec1-fields">
+            <table class="form-table">
+              <tbody>
+                <tr>
+                  <th data-i18n="f1Label">១. គោត្តនាម និងនាម (ភាសាខ្មែរ)</th>
+                  <td>
+                    <input type="text" name="fullNameKh" required data-i18n-placeholder="f1Ph" placeholder="បញ្ចូលគោត្តនាម និងនាមជាភាសាខ្មែរ..." />
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f2Label">២. គោត្តនាម និងនាម (អក្សរឡាតាំង)</th>
+                  <td>
+                    <input type="text" name="fullNameEn" required data-i18n-placeholder="f2Ph" placeholder="ENTER FULL NAME IN LATIN..." class="uppercase-input" />
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f3Label">៣. ភេទ និងថ្ងៃខែឆ្នាំកំណើត</th>
+                  <td>
+                    <div class="inline-group">
+                      <label class="checkbox-label">
+                        <input type="radio" name="gender" value="male" required />
+                        <span data-i18n="genderMale">ប្រុស</span>
+                      </label>
+                      <label class="checkbox-label">
+                        <input type="radio" name="gender" value="female" />
+                        <span data-i18n="genderFemale">ស្រី</span>
+                      </label>
+                      <span class="inline-sep">|</span>
+                      <label for="dob" data-i18n="dobLabel">ថ្ងៃខែឆ្នាំកំណើត៖</label>
+                      <input type="date" id="dob" name="dob" class="date-input" required />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f4Label">៤. លេខអត្តសញ្ញាណប័ណ្ណ / លិខិតឆ្លងដែន</th>
+                  <td>
+                    <input type="text" name="nationalId" required data-i18n-placeholder="f4Ph" placeholder="លេខអត្តសញ្ញាណប័ណ្ណសញ្ជាតិខ្មែរ ឬលិខិតឆ្លងដែន..." />
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f5Label">៥. លេខទូរសព្ទ (Telegram / WhatsApp)</th>
+                  <td>
+                    <input type="tel" name="phone" required data-i18n-placeholder="f5Ph" placeholder="012 XXX XXX / 088 XXX XXXX" />
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f6Label">៦. អាសយដ្ឋានបច្ចុប្បន្ន</th>
+                  <td>
+                    <div class="address-grid">
+                      <input type="text" name="village" data-i18n-placeholder="addrVillage" placeholder="ភូមិ..." />
+                      <input type="text" name="commune" data-i18n-placeholder="addrCommune" placeholder="ឃុំ/សង្កាត់..." />
+                      <input type="text" name="district" data-i18n-placeholder="addrDistrict" placeholder="ស្រុក/ខណ្ឌ..." />
+                      <input type="text" name="province" data-i18n-placeholder="addrProvince" placeholder="រាជធានី/ខេត្ត..." />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f7Label">៧. កម្រិតវប្បធម៌ និងជំនាញឯកទេស</th>
+                  <td>
+                    <input type="text" name="education" data-i18n-placeholder="f7Ph" placeholder="ឧ. បរិញ្ញាបត្រ / អនុបណ្ឌិត គ្រប់គ្រងពាណិជ្ជកម្ម, IT, ហិរញ្ញវត្ថុ..." />
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="f8Label">៨. មុខរបរ តួនាទី និងបទពិសោធន៍ការងារ</th>
+                  <td>
+                    <textarea name="experience" rows="2" data-i18n-placeholder="f8Ph" placeholder="បញ្ជាក់មុខរបរបច្ចុប្បន្ន ស្ថាប័ន និងបទពិសោធន៍ដឹកនាំ..."></textarea>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 4x6 Photo Upload Box -->
+          <div class="photo-column">
+            <label for="photoInput" class="photo-box" title="Click to upload 4x6 photo">
+              <img id="photoPreview" alt="4x6 Profile Photo" class="hidden" />
+              <div id="photoPlaceholder" class="photo-placeholder">
+                <span data-i18n="photoLabel">រូបថត<br />៤x៦</span>
+                <small data-i18n="photoHint">(ចុចដើម្បីបញ្ចូល)</small>
+              </div>
+            </label>
+            <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="previewPhoto(event)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Role in MSN Executive Committee -->
+      <section class="form-section">
+        <div class="section-banner" data-i18n="sec2Title">
+          ផ្នែកទី ២៖ តួនាទីក្នុងរចនាសម្ព័ន្ធគណៈកម្មាធិការប្រតិបត្តិ MSN
+        </div>
+
+        <table class="form-table">
+          <tbody>
+            <tr>
+              <th data-i18n="f9Label">៩. តួនាទីដែលស្នើសុំចូលរួម</th>
+              <td>
+                <div class="roles-grid">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="roles" value="chair_vice" />
+                    <span data-i18n="role1">ប្រធាន / អនុប្រធានគណៈកម្មាធិការ</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="roles" value="dept_head" />
+                    <span data-i18n="role2">ប្រធាននាយកដ្ឋាន / ការិយាល័យ</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="roles" value="prov_rep" />
+                    <span data-i18n="role3">តំណាងរាជធានី-ខេត្ត</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="roles" value="community_rep" />
+                    <span data-i18n="role4">តំណាងសហគមន៍មូលដ្ឋាន</span>
+                  </label>
+                </div>
+                <div class="other-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="roles" value="other" />
+                    <span data-i18n="roleOther">ផ្សេងៗ៖</span>
+                  </label>
+                  <input type="text" name="roleOtherText" data-i18n-placeholder="roleOtherPh" placeholder="បញ្ជាក់តួនាទីផ្សេងទៀត..." />
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th data-i18n="f10Label">១០. មណ្ឌល / រាជធានី-ខេត្តទទួលបន្ទុក</th>
+              <td>
+                <select name="assignedProvince">
+                  <option value="" data-i18n="selectProvince">-- ជ្រើសរើសរាជធានី-ខេត្ត ឬមណ្ឌលទទួលបន្ទុក --</option>
+                  <option value="Phnom Penh">រាជធានីភ្នំពេញ (Phnom Penh)</option>
+                  <option value="Banteay Meanchey">ខេត្តបន្ទាយមានជ័យ (Banteay Meanchey)</option>
+                  <option value="Battambang">ខេត្តបាត់ដំបង (Battambang)</option>
+                  <option value="Kampong Cham">ខេត្តកំពង់ចាម (Kampong Cham)</option>
+                  <option value="Kampong Chhnang">ខេត្តកំពង់ឆ្នាំង (Kampong Chhnang)</option>
+                  <option value="Kampong Speu">ខេត្តកំពង់ស្ពឺ (Kampong Speu)</option>
+                  <option value="Kampong Thom">ខេត្តកំពង់ធំ (Kampong Thom)</option>
+                  <option value="Kampot">ខេត្តកំពត (Kampot)</option>
+                  <option value="Kandal">ខេត្តកណ្តាល (Kandal)</option>
+                  <option value="Kep">ខេត្តកែប (Kep)</option>
+                  <option value="Koh Kong">ខេត្តកោះកុង (Koh Kong)</option>
+                  <option value="Kratie">ខេត្តក្រចេះ (Kratie)</option>
+                  <option value="Mondulkiri">ខេត្តមណ្ឌលគិរី (Mondulkiri)</option>
+                  <option value="Oddar Meanchey">ខេត្តឧត្តរមានជ័យ (Oddar Meanchey)</option>
+                  <option value="Pailin">ខេត្តប៉ៃលិន (Pailin)</option>
+                  <option value="Preah Sihanouk">ខេត្តព្រះសីហនុ (Preah Sihanouk)</option>
+                  <option value="Preah Vihear">ខេត្តព្រះវិហារ (Preah Vihear)</option>
+                  <option value="Prey Veng">ខេត្តព្រៃវែង (Prey Veng)</option>
+                  <option value="Pursat">ខេត្តពោធិ៍សាត់ (Pursat)</option>
+                  <option value="Ratanakiri">ខេត្តរតនគិរី (Ratanakiri)</option>
+                  <option value="Siem Reap">ខេត្តសៀមរាប (Siem Reap)</option>
+                  <option value="Stung Treng">ខេត្តស្ទឹងត្រែង (Stung Treng)</option>
+                  <option value="Svay Rieng">ខេត្តស្វាយរៀង (Svay Rieng)</option>
+                  <option value="Takeo">ខេត្តតាកែវ (Takeo)</option>
+                  <option value="Tboung Khmum">ខេត្តត្បូងឃ្មុំ (Tboung Khmum)</option>
+                  <option value="National / International">ថ្នាក់ជាតិ / អន្តរជាតិ (National / Global)</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 3: Goal Plan & Shared Value -->
+      <section class="form-section">
+        <div class="section-banner" data-i18n="sec3Title">
+          ផ្នែកទី ៣៖ ផែនការគោលដៅ និងការបង្កើតតម្លៃរួម (Goal Plan &amp; Shared Value)
+        </div>
+
+        <table class="form-table">
+          <thead>
+            <tr>
+              <th class="col-strategic" data-i18n="thStrategic">ចំណុចផែនការយុទ្ធសាស្ត្រ</th>
+              <th data-i18n="thActionPlan">ខ្លឹមសារគោលដៅ និងផែនការសកម្មភាពលម្អិតរបស់សមាជិក</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th data-i18n="f11Label">១១. ចក្ខុវិស័យ និងគោលបំណងចូលរួមជាមួយមហាសិរី MSN</th>
+              <td>
+                <textarea name="visionGoal" rows="3" data-i18n-placeholder="f11Ph" placeholder="រៀបរាប់ពីចក្ខុវិស័យ និងគោលបំណងក្នុងការចូលរួមអភិវឌ្ឍប្រព័ន្ធអេកូឡូស៊ីមហាសិរី MSN..."></textarea>
+              </td>
+            </tr>
+            <tr>
+              <th data-i18n="f12Label">១២. ផែនការសកម្មភាព និងគោលដៅ KPI (រយៈពេល ៣ខែ, ៦ខែ និង ១ឆ្នាំ)</th>
+              <td>
+                <div class="kpi-grid">
+                  <div>
+                    <label class="kpi-tag" data-i18n="kpi3m">គោលដៅ ៣ ខែ (Q1):</label>
+                    <textarea name="kpi3m" rows="2" data-i18n-placeholder="kpi3mPh" placeholder="ផែនការសកម្មភាព និងលទ្ធផលរំពឹងទុកក្នុង ៣ ខែដំបូង..."></textarea>
+                  </div>
+                  <div>
+                    <label class="kpi-tag" data-i18n="kpi6m">គោលដៅ ៦ ខែ (H1):</label>
+                    <textarea name="kpi6m" rows="2" data-i18n-placeholder="kpi6mPh" placeholder="ផែនការពង្រីកបណ្តាញ និងសមិទ្ធផលក្នុង ៦ ខែ..."></textarea>
+                  </div>
+                  <div>
+                    <label class="kpi-tag" data-i18n="kpi1y">គោលដៅ ១ ឆ្នាំ (Year 1):</label>
+                    <textarea name="kpi1y" rows="2" data-i18n-placeholder="kpi1yPh" placeholder="គោលដៅយុទ្ធសាស្ត្រ និងសូចនាករវាស់វែងប្រចាំឆ្នាំ..."></textarea>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th data-i18n="f13Label">១៣. ធនធាន សមត្ថភាព ឬបណ្តាញការងារដែលអាចរួមចំណែកបង្កើតតម្លៃ</th>
+              <td>
+                <div class="roles-grid">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="resources" value="labor_leadership" />
+                    <span data-i18n="res1">កម្លាំងពលកម្ម និងការដឹកនាំ</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="resources" value="skills_training" />
+                    <span data-i18n="res2">ចំណេះជំនាញ និងការបណ្តុះបណ្តាល</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="resources" value="facility_logistics" />
+                    <span data-i18n="res3">ទីតាំង / ឃ្លាំង / មធ្យោបាយ</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="resources" value="market_network" />
+                    <span data-i18n="res4">បណ្តាញទីផ្សារ និងសមាជិក</span>
+                  </label>
+                </div>
+                <div class="other-row mt-2">
+                  <label for="resourceDesc" data-i18n="resDescLabel">បរិយាយបន្ថែម៖</label>
+                  <input type="text" id="resourceDesc" name="resourceDesc" data-i18n-placeholder="resDescPh" placeholder="បញ្ជាក់ធនធាន ឬបណ្តាញបន្ថែម..." />
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 4: Leadership Commitment Pledge -->
+      <section class="form-section">
+        <div class="section-banner" data-i18n="sec4Title">
+          ផ្នែកទី ៤៖ សេចក្តីប្តេជ្ញាចិត្តជាថ្នាក់ដឹកនាំ (Leadership Commitment Pledge)
+        </div>
+
+        <div class="pledge-box">
+          <h4 data-i18n="pledgeHeading">សច្ចាប្រណិធាន និងការប្តេជ្ញាចិត្ត៖</h4>
+          <p data-i18n="pledgeBody">
+            ខ្ញុំបាទ/នាងខ្ញុំ សូមប្តេជ្ញាចិត្តដោយស្មោះត្រង់ក្នុងនាមជាថ្នាក់ដឹកនាំនៃគណៈកម្មាធិការប្រតិបត្តិ ថានឹងគោរពតាមលក្ខន្តិកៈ គោលការណ៍អភិបាលកិច្ច សីលធម៌វិជ្ជាជីវៈ និងចក្ខុវិស័យឆ្នាំ ២០៤៥ របស់ មហាសិរី MSN Business Center និង មហាសិរី MSN Ecosystems ព្រមទាំងកម្មវិធី មេរៀនស្ពានជីវិត (Life Bridge Academy Business) ដើម្បីរួមចំណែកកសាងសហគ្រិនយុវជនមេគ្រួសារវ័យក្មេង ២លាននាក់ និងបង្កើតតម្លៃរួមប្រកបដោយតម្លាភាព និងនិរន្តរភាព។
+          </p>
+          <label class="checkbox-label pledge-agree">
+            <input type="checkbox" id="pledgeConfirm" required />
+            <span data-i18n="pledgeAgree">ខ្ញុំបាទ/នាងខ្ញុំ បានអាន យល់ព្រម និងប្តេជ្ញាអនុវត្តតាមខ្លឹមសារខាងលើដោយស្មោះត្រង់។</span>
+          </label>
+        </div>
+
+        <!-- 3-Column Approval & Signature Matrix -->
+        <div class="signature-grid">
+          <div class="sig-card">
+            <div class="sig-status" data-i18n="sig1Status">បានឃើញ និងឯកភាព</div>
+            <div class="sig-role" data-i18n="sig1Role">នាយកប្រតិបត្តិ</div>
+            <div class="sig-space"></div>
+            <div class="sig-name" data-i18n="sig1Name">លោក ប៉ោង សោភ័ណ</div>
+          </div>
+
+          <div class="sig-card">
+            <div class="sig-status" data-i18n="sig2Status">បានឃើញ និងសម្រេច</div>
+            <div class="sig-role" data-i18n="sig2Role">អគ្គស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល</div>
+            <div class="sig-space"></div>
+            <div class="sig-name" data-i18n="sig2Name">ឯ.ឧ មេណ្ឌក៏ មុនី</div>
+          </div>
+
+          <div class="sig-card">
+            <div class="sig-date-row">
+              <span data-i18n="sigDatePrefix">ថ្ងៃទី</span>
+              <input type="text" name="signDay" class="mini-input" placeholder="..." />
+              <span data-i18n="sigMonthPrefix">ខែ</span>
+              <input type="text" name="signMonth" class="mini-input" placeholder="..." />
+              <span data-i18n="sigYearPrefix">ឆ្នាំ ២០២៦</span>
+            </div>
+            <div class="sig-role" data-i18n="sig3Role">ហត្ថលេខា និងឈ្មោះសាមីខ្លួន</div>
+            <div class="sig-space"></div>
+            <input type="text" id="applicantSignatureName" name="applicantSignatureName" class="sig-name-input" data-i18n-placeholder="sig3Ph" placeholder="ចុះហត្ថលេខា និងឈ្មោះពេញ..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button Bar (Hidden on Print) -->
+      <div class="submit-bar no-print">
+        <button type="reset" class="btn btn-secondary" onclick="resetForm()" data-i18n="btnReset">
+          🔄 សម្អាតទម្រង់
+        </button>
+        <button type="submit" class="btn btn-submit" data-i18n="btnSubmit">
+          ✅ បញ្ជូនពាក្យស្នើសុំចុះឈ្មោះ (Submit Registration)
+        </button>
+      </div>
+
+      <!-- Document Footer -->
+      <footer class="doc-footer">
+        <span data-i18n="footerText">មហាសិរី MSN Business Center &amp; Ecosystems - កម្មវិធី មេរៀនស្ពានជីវិត (Life Bridge Academy Business)</span>
+      </footer>
+    </form>
+  </main>
+
+  <div id="toast" class="toast no-print"></div>
+  <script src="script.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
