@@ -2,7 +2,7 @@ const STORAGE_DRAFT_KEY = "mohaserei_ec_draft_v1";
 const STORAGE_SUBMISSIONS_KEY = "mohaserei_ec_submissions_v1";
 
 // Replace with your deployed Google Apps Script Web App URL (/exec)
-const API_ENDPOINT = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbwh24lBn1OptRjtS0wJI5KB-t2oSH3b9wzQVibhdg2vMQSSRXkoc2-NyWmA4UM0fc5g/exec";
 
 let currentLang = "km";
 
