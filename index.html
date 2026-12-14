@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="mohaserei.jpg">
+  <link rel="icon" href="mohaserei.jpg" />
 </head>
 <body>
   <!-- Top Action Toolbar (Hidden on Print) -->
@@ -35,12 +35,28 @@
 
   <!-- Main A4 Document Container -->
   <main class="document-wrapper">
+    <!-- Shown right after registration is submitted -->
+    <section id="submissionBanner" class="submission-banner hidden no-print" aria-live="polite">
+      <div class="submission-badge">MSN</div>
+      <div class="submission-content">
+        <h2>
+          <span data-i18n="welcomePrefix">សូមស្វាគមន៍ / Welcome,</span>
+          <strong id="registeredNameDisplay"></strong>
+        </h2>
+        <p id="submissionStatusText">កំពុងរក្សាទុកទៅកាន់ Google Sheets...</p>
+      </div>
+    </section>
+
     <form id="executiveRegForm" onsubmit="handleFormSubmit(event)">
       <!-- Official Document Header -->
       <header class="doc-header">
         <div class="header-top-row">
           <div class="logo-box">
-            <img src="mohaserei.jpg" alt="Mohaserei MSN Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img
+              src="mohaserei.jpg"
+              alt="Mohaserei MSN Logo"
+              onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            />
             <div class="logo-fallback">MSN</div>
           </div>
           <div class="header-titles">
@@ -105,8 +121,8 @@
                       </label>
                       <span class="inline-sep">|</span>
                       <span data-i18n="dobLabel">ថ្ងៃខែឆ្នាំកំណើត៖</span>
-                      <div class="dob-select-group" style="display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center;">
-                        <select id="dobDay" name="dobDay" aria-label="Day" style="width: auto; min-width: 82px;">
+                      <div class="dob-select-group">
+                        <select id="dobDay" name="dobDay" class="dob-day" aria-label="Day">
                           <option value="" data-i18n="dobDayPh">ថ្ងៃ (DD)</option>
                           <option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option>
                           <option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option>
@@ -116,7 +132,7 @@
                           <option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option>
                           <option value="31">31</option>
                         </select>
-                        <select id="dobMonth" name="dobMonth" aria-label="Month" style="width: auto; min-width: 118px;">
+                        <select id="dobMonth" name="dobMonth" class="dob-month" aria-label="Month">
                           <option value="" data-i18n="dobMonthPh">ខែ (MM)</option>
                           <option value="01" data-i18n="m01">01 - មករា (Jan)</option>
                           <option value="02" data-i18n="m02">02 - កុម្ភៈ (Feb)</option>
@@ -131,7 +147,7 @@
                           <option value="11" data-i18n="m11">11 - វិច្ឆិកា (Nov)</option>
                           <option value="12" data-i18n="m12">12 - ធ្នូ (Dec)</option>
                         </select>
-                        <select id="dobYear" name="dobYear" aria-label="Year" style="width: auto; min-width: 96px;">
+                        <select id="dobYear" name="dobYear" class="dob-year" aria-label="Year">
                           <option value="" data-i18n="dobYearPh">ឆ្នាំ (YYYY)</option>
                           <option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option>
                           <option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option>
@@ -147,7 +163,7 @@
                           <option value="1955">1955</option><option value="1954">1954</option><option value="1953">1953</option><option value="1952">1952</option><option value="1951">1951</option>
                           <option value="1950">1950</option>
                         </select>
-                        <input type="hidden" id="dob" name="dob" required />
+                        <input type="hidden" id="dob" name="dob" />
                       </div>
                     </div>
                   </td>
@@ -417,25 +433,25 @@
   </main>
 
   <div id="toast" class="toast no-print"></div>
+
   <script>
     (function syncDobDropdowns() {
-      const dayEl = document.getElementById('dobDay');
-      const monthEl = document.getElementById('dobMonth');
-      const yearEl = document.getElementById('dobYear');
-      const hiddenDob = document.getElementById('dob');
+      const dayEl = document.getElementById("dobDay");
+      const monthEl = document.getElementById("dobMonth");
+      const yearEl = document.getElementById("dobYear");
+      const hiddenDob = document.getElementById("dob");
       if (!dayEl || !monthEl || !yearEl || !hiddenDob) return;
 
       const updateHiddenDob = () => {
-        if (dayEl.value && monthEl.value && yearEl.value) {
-          hiddenDob.value = `${yearEl.value}-${monthEl.value}-${dayEl.value}`;
-        } else {
-          hiddenDob.value = '';
-        }
+        hiddenDob.value =
+          dayEl.value && monthEl.value && yearEl.value
+            ? `${yearEl.value}-${monthEl.value}-${dayEl.value}`
+            : "";
       };
 
       const hydrateFromHidden = () => {
         if (!hiddenDob.value) return;
-        const parts = hiddenDob.value.split('-');
+        const parts = hiddenDob.value.split("-");
         if (parts.length === 3) {
           yearEl.value = parts[0];
           monthEl.value = parts[1];
@@ -443,14 +459,13 @@
         }
       };
 
-      dayEl.addEventListener('change', updateHiddenDob);
-      monthEl.addEventListener('change', updateHiddenDob);
-      yearEl.addEventListener('change', updateHiddenDob);
+      dayEl.addEventListener("change", updateHiddenDob);
+      monthEl.addEventListener("change", updateHiddenDob);
+      yearEl.addEventListener("change", updateHiddenDob);
 
-      // Watch for draft restoration setting hidden #dob
       const observer = new MutationObserver(hydrateFromHidden);
-      observer.observe(hiddenDob, { attributes: true, attributeFilter: ['value'] });
-      window.addEventListener('DOMContentLoaded', () => setTimeout(hydrateFromHidden, 50));
+      observer.observe(hiddenDob, { attributes: true, attributeFilter: ["value"] });
+      hydrateFromHidden();
     })();
   </script>
   <script src="script.js"></script>
